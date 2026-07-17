@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estética Danielle Bocchi | Curitiba - Harmonização Corporal & Lipo Shape</title>
+    <meta name="description" content="Especialista em Harmonização de Glúteos e criadora do Protocolo Exclusivo Lipo Shape em Curitiba. Mais de 8.000 transformações reais sem cirurgia.">
+    
+    <!-- Open Graph para Redes Sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Estética Danielle Bocchi | Harmonização Corporal Premium">
+    <meta property="og:description" content="Gordura localizada, flacidez sem cirurgia e curvas perfeitas. Conheça a clínica no Centro Cívico.">
+    <meta property="og:image" content="danielle-bocchi-share.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM --- */
+        :root {
+            --bg-dark: #0b0b0d;        /* Preto luxuoso predominante (Identidade Instagram) */
+            --bg-card: #131317;        /* Grafite escuro para blocos de conteúdo */
+            --primary: #d4af37;        /* Dourado metálico elegante */
+            --primary-dark: #aa8c2c;
+            --primary-light: #f4e8c1;
+            --text-light: #ffffff;
+            --text-muted: #a0a0a5;
+            --radius-sm: 4px;
+            --radius-md: 10px;
+            --radius-lg: 24px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--text-light);
+        }
+
+        h2 span {
+            color: var(--primary);
+            display: block;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 36px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #000000;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .wpp-svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* --- REVEAL ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(11,11,13,0.9) 0%, rgba(11,11,13,0) 100%);
+        }
+
+        .navbar.scrolled {
+            background: rgba(11, 11, 13, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(214, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--text-light);
+            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        .logo-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            letter-spacing: 0.1em;
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            display: none;
+            padding: 12px 24px;
+            font-size: 0.75rem;
+        }
+
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background-color: var(--text-light);
+            margin: 6px 0;
+            transition: var(--transition);
+        }
+
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 75%;
+            height: 100vh;
+            background-color: var(--bg-card);
+            z-index: 1001;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+            display: none;
+        }
+
+        .backdrop.active {
+            display: block;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 160px 0 80px 0;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08) 0%, rgba(11,11,13,0) 50%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .social-proof-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            font-weight: 400;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 30px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        /* --- CONCEITO / ASSINATURA --- */
+        .signature-section {
+            background-color: var(--bg-card);
+            text-align: center;
+            position: relative;
+        }
+
+        .signature-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .signature-section p {
+            font-size: 1.25rem;
+            font-family: 'Cinzel', serif;
+            color: var(--primary-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- TRATAMENTOS EM DESTAQUE --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .service-img-frame {
+            height: 280px;
+            position: relative;
+            background-color: #222;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-body {
+            padding: 35px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .service-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        /* --- SOBRE DANIELLE --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img-frame {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .about-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        /* --- DEPOIMENTOS / ANTES E DEPOIS --- */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .result-card {
+            background-color: var(--bg-card);
+            padding: 35px;
+            border-radius: var(--radius-md);
+            border-top: 3px solid var(--primary);
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .result-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .client-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- FAQ --- */
+        .faq-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--bg-card);
+            margin-bottom: 15px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-trigger h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 2;
+            transition: var(--transition);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 200px;
+            padding-bottom: 24px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* --- CTA FINAL --- */
+        .cta-final {
+            background: linear-gradient(rgba(11,11,13,0.85), rgba(11,11,13,0.95)), url('danielle-bocchi-cta-bg.jpg') center/cover no-repeat;
+            text-align: center;
+        }
+
+        .cta-final-wrap {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-final h2 {
+            margin-bottom: 20px;
+        }
+
+        .cta-final p {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #050506;
+            padding: 60px 0 30px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .footer-brand span {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            padding-top: 30px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (min-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .hero-actions { flex-direction: row; }
+            .btn { width: auto; }
+            .services-grid, .results-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 2fr 1fr; }
+        }
+
+        @media (min-width: 1024px) {
+            .nav-menu, .nav-btn { display: flex; }
+            .menu-toggle { display: none; }
+            .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 60px; }
+            .hero-img { height: 550px; }
+            .about-grid { grid-template-columns: 0.9fr 1.1fr; gap: 70px; }
+            .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKDROP & NAVIGATION MOBILE -->
+    <div class="backdrop" id="backdrop"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#tratamentos" class="nav-link">Tratamentos</a>
+        <a href="#sobre" class="nav-link">A Especialista</a>
+        <a href="#resultados" class="nav-link">Resultados</a>
+        <a href="#faq" class="nav-link">Dúvidas</a>
+        <a href="https://wa.me/5541997581018" target="_blank" class="btn btn-primary" style="margin-top: 20px;">Agendar no WhatsApp</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-title">DANIELLE BOCCHI</div>
+                <div class="logo-sub">Estética Avançada</div>
+            </a>
+            <div class="nav-menu">
+                <a href="#tratamentos" class="nav-link">Tratamentos</a>
+                <a href="#sobre" class="nav-link">A Especialista</a>
+                <a href="#resultados" class="nav-link">Resultados</a>
+                <a href="#faq" class="nav-link">Dúvidas</a>
+            </div>
+            <a href="https://wa.me/5541997581018" target="_blank" class="btn btn-primary nav-btn">
+                <svg class="wpp-svg" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 12.008 0c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 12.004-11.952 12.004-.145 0-.29-.001-.434-.004l-.001.001c-2.007-.036-3.98-.558-5.735-1.513L0 24zm6.066-3.447c1.729.103 3.42.592 5.058.593 5.51-.001 9.993-4.434 9.997-9.848.002-2.623-1.019-5.089-2.876-6.95-1.856-1.86-4.32-2.884-6.942-2.885-5.514 0-10.002 4.437-10.006 9.854-.001 2.105.66 4.144 1.895 5.84l-.994 3.635 3.773-.979z"/></svg>
+                Agendar Consulta
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="social-proof-badge">
+                    ⭐ 5.0 no Google Premium · 506 Avaliações Reais
+                </div>
+                <h1>Curvas Perfeitas e <span>Segurança Máxima.</span></h1>
+                <p>Especialista em Harmonização de Glúteos e definição corporal em Curitiba. Recupere o contorno do seu corpo e elimine a gordura localizada sem a necessidade de intervenções cirúrgicas agressivas.</p>
+                
+                <div class="hero-actions">
+                    <a href="https://wa.me/5541997581018?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20para%20o%20Lipo%20Shape." target="_blank" class="btn btn-primary">
+                        <svg class="wpp-svg" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 12.008 0c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 12.004-11.952 12.004-.145 0-.29-.001-.434-.004l-.001.001c-2.007-.036-3.98-.558-5.735-1.513L0 24zm6.066-3.447c1.729.103 3.42.592 5.058.593 5.51-.001 9.993-4.434 9.997-9.848.002-2.623-1.019-5.089-2.876-6.95-1.856-1.86-4.32-2.884-6.942-2.885-5.514 0-10.002 4.437-10.006 9.854-.001 2.105.66 4.144 1.895 5.84l-.994 3.635 3.773-.979z"/></svg>
+                        Agendar minha Transformação
+                    </a>
+                    <a href="#tratamentos" class="btn btn-secondary">Ver Protocolos</a>
+                </div>
+
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <h3>+8.000</h3>
+                        <p>Vidas Transformadas</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>100%</h3>
+                        <p>Sem Cortes ou Cirurgia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-container reveal">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmyglx6Fs92J6eaO369Eo6i7yV798IKktreYa5FoBkdxBg34P8iAFT81bK1xPT66ucCcyWr8bb0xNUE5v-W_b1N-oldyiPB6ESAwGPcmMo7FLEHSpSfCkhK9utNxK7HAG0vP0mqsm7sNuRk=s1360-w1360-h1020-rw" alt="Estética Avançada Danielle Bocchi" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- MANIFESTO / CONCEITO -->
+    <section class="section-padding signature-section">
+        <div class="container signature-wrap reveal">
+            <p>"Na Estética Danielle Bocchi, cada detalhe é milimetricamente pensado para que você se sinta genuinamente cuidada, segura e confiante."</p>
+            <div style="width: 50px; height: 1px; background-color: var(--primary); margin: 0 auto;"></div>
+        </div>
+    </section>
+
+    <!-- TRATAMENTOS -->
+    <section class="section-padding" id="tratamentos">
+        <div class="container">
+            <h2><span>Nossas Especialidades</span>Protocolos Exclusivos</h2>
+            
+            <div class="services-grid">
+                <!-- Protocolo Lipo Shape -->
+                <div class="service-card reveal">
+                    <div class="service-img-frame">
+                        <img src="https://www.guiasaudecidades.com.br/uploads/imagens/2025/10/4/fabeb76eed0d6961b3a25e9d2a10fae706-06-32-27.jpg" alt="Protocolo Lipo Shape" class="service-img">
+                    </div>
+                    <div class="service-body">
+                        <h3>Protocolo Lipo Shape ✨</h3>
+                        <p>Tratamento de alta tecnologia voltado para a queima acelerada de gordura localizada e combate severo à flacidez, operando transformações visíveis e duradouras sem a necessidade de pós-operatório cirúrgico.</p>
+                        <a href="https://wa.me/5541997581018?text=Quero%20saber%20mais%20sobre%20o%20Lipo%20Shape." target="_blank" class="btn btn-secondary">Quero saber mais</a>
+                    </div>
+                </div>
+
+                <!-- Harmonização de Glúteos -->
+                <div class="service-card reveal">
+                    <div class="service-img-frame">
+                        <img src="https://clinicalegerportoalegre.com.br/wp-content/uploads/2025/10/Antes-A-e-148-dias-apos-a-ultima-aplicacao-B-em-posicao-posterior.jpeg" alt="Harmonização de Glúteos" class="service-img">
+                    </div>
+                    <div class="service-body">
+                        <h3>Harmonização de Glúteos 🍑</h3>
+                        <p>Conquiste glúteos mais firmes, volumosos, empinados e de aspecto totalmente natural. Utilização de ativos e bioestimuladores seguros para preenchimento e correção de assimetrias ou celulites.</p>
+                        <a href="https://wa.me/5541997581018?text=Quero%20saber%20mais%20sobre%20a%20Harmonizacao%20de%20Gluteos." target="_blank" class="btn btn-secondary">Quero saber mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A DOUTORA -->
+    <section class="section-padding bg-card" id="sobre">
+        <div class="container about-grid">
+            <div class="reveal">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnI-skc-gBeRLgwCr1WeDK8eJQSlT5TbwPGffwxnK95SexxBHKvbmeRIBuuyGF3At4Pg5kJm-3drqtzUIaDv6uJJXLoIVbEevGzlSIfuupKd3oc6HTElOHTLS2R7K3W0qLtDvBji6-CgR3w=s1360-w1360-h1020-rw" alt="Danielle Bocchi" class="about-img">
+            </div>
+            <div class="about-content reveal">
+                <h2><span>Especialista Corporal</span>Danielle Bocchi</h2>
+                <p>À frente da **Estética Danielle Bocchi**, consolidei um espaço de referência em Curitiba unindo aparelhos de última geração e atendimento humanizado.</p>
+                <p>Com mais de 8.000 procedimentos realizados com sucesso e uma comunidade engajada de milhares de seguidoras, meu compromisso principal é entregar resultados reais e elegantes, valorizando o desenho anatômico natural de cada paciente.</p>
+                <a href="https://wa.me/5541997581018" target="_blank" class="btn btn-primary" style="margin-top: 15px;">Falar Diretamente Comigo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS / PROVA SOCIAL -->
+    <section class="section-padding" id="resultados">
+        <div class="container">
+            <h2><span>O que dizem nossas clientes</span>Depoimentos Reais</h2>
+            
+            <div class="results-grid">
+                <div class="result-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"O Protocolo Lipo Shape mudou as linhas do meu corpo. Equipe maravilhosa, super profissional e atenciosa do início ao fim."</p>
+                    <div class="client-name">— Mariana K., Curitiba</div>
+                </div>
+                <div class="result-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Fiz a harmonização de glúteos e ficou incrivelmente natural. Me sinto muito mais segura usando qualquer roupa. Recomendo muito a Dani!"</p>
+                    <div class="client-name">— Amanda R., Batel</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding bg-card" id="faq">
+        <div class="container">
+            <h2><span>Esclareça suas dúvidas</span>Perguntas Frequentes</h2>
+            
+            <div class="faq-wrap reveal">
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3>O Lipo Shape substitui uma cirurgia de emagrecimento?</h3>
+                        <svg class="faq-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>O Lipo Shape é focado na redução de medidas de gordura localizada e tratamento de flacidez na mesma sessão. Ele remodela as curvas do corpo, não sendo um tratamento primário para perda massiva de peso na balança.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3>Quanto tempo duram os resultados da harmonização de glúteos?</h3>
+                        <svg class="faq-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>Os resultados dependem dos ativos utilizados (como bioestimuladores de colágeno). Em média, duram de 12 a 24 meses, podendo ser estendidos com sessões periódicas de manutenção e hábitos saudáveis.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3>Qual o endereço da clínica em Curitiba?</h3>
+                        <svg class="faq-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>Estamos estrategicamente localizadas no Centro Cívico de Curitiba, na Avenida Cândido de Abreu, 140 - Conjunto 706 (Edifício Alberto Abujamra).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section-padding cta-final">
+        <div class="container cta-final-wrap reveal">
+            <h2>Pronta para agendar sua transformação?</h2>
+            <p>Clique abaixo para falar com o nosso atendimento exclusivo via WhatsApp e reserve o seu horário com a Danielle Bocchi.</p>
+            <a href="https://wa.me/5541997581018" target="_blank" class="btn btn-primary">
+                <svg class="wpp-svg" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 12.008 0c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 12.004-11.952 12.004-.145 0-.29-.001-.434-.004l-.001.001c-2.007-.036-3.98-.558-5.735-1.513L0 24zm6.066-3.447c1.729.103 3.42.592 5.058.593 5.51-.001 9.993-4.434 9.997-9.848.002-2.623-1.019-5.089-2.876-6.95-1.856-1.86-4.32-2.884-6.942-2.885-5.514 0-10.002 4.437-10.006 9.854-.001 2.105.66 4.144 1.895 5.84l-.994 3.635 3.773-.979z"/></svg>
+                Quero Agendar Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>DANIELLE BOCCHI<span>.</span></h3>
+                    <p>Clínica de Estética Avançada e Corporal no Centro Cívico de Curitiba. Transformações reais feitas com ética e total segurança.</p>
+                </div>
+                <div>
+                    <h4 style="color:#fff; margin-bottom:15px;">Localização</h4>
+                    <p>📍 Av. Cândido de Abreu, 140 - Sl 706<br>Centro Cívico, Curitiba - PR</p>
+                </div>
+                <div>
+                    <h4 style="color:#fff; margin-bottom:15px;">Contato</h4>
+                    <p>📱 (41) 99758-1018</p>
+                    <p>🕒 Atendimento com hora marcada</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Estética Danielle Bocchi. Todos os direitos reservados. CNPJ: 40.487.178/0001-23</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIC SCRIPTS -->
+    <script>
+        // Navbar Scrolled Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const backdrop = document.getElementById('backdrop');
+
+        function toggleMobileMenu() {
+            mobileNav.classList.toggle('active');
+            backdrop.classList.toggle('active');
+        }
+
+        menuToggle.addEventListener('click', toggleMobileMenu);
+        backdrop.addEventListener('click', toggleMobileMenu);
+        mobileNav.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', toggleMobileMenu));
+
+        // Accordion FAQ
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Scroll Reveal Elements
+        const revealElements = document.querySelectorAll('.reveal');
+        function checkReveal() {
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 80) el.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', checkReveal);
+        checkReveal(); // Initial trigger
+    </script>
+</body>
+</html>
